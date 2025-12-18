@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Available Cars - Car Booking{% endblock %}
+
+{% block content %}
+    <h1>🚗 Available Cars for Booking</h1>
+    <p class="subtitle">Book your ride in just a few clicks! No login required.</p>
+    
+    <!-- List of Cars -->
+    <div class="cars-container">
+        {% for car in cars %}
+            <div class="car-card">
+                <img
+                    src="{{ url_for('static', filename='images/car_' ~ car.id ~ '.jpg') }}"
+                    alt="{{ car.name }}"
+                    class="car-image"
+                >                <h3>{{ car.name }}</h3>
+                <p class="car-description">{{ car.description }}</p>
+                <!-- Book Now Button -->
+                <a href="{{ url_for('book_car', car_id=car.id) }}" class="book-btn">
+                    Book Now
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Instructions for Other Users -->
+    <div class="info-box">
+        <h3>👨‍💼 For Admin:</h3>
+        <p>Login to manage bookings and create driver accounts</p>
+        <a href="{{ url_for('admin_login') }}" class="btn">Go to Admin Login</a>
+        
+        <h3>👨‍✈️ For Drivers:</h3>
+        <p>Login to view and manage your assigned journeys</p>
+        <a href="{{ url_for('driver_login') }}" class="btn">Go to Driver Login</a>
+    </div>
+{% endblock %}

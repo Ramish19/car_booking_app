@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Car Booking App{% endblock %}</title>
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Simple styling for navigation -->
+    <style>
+        .nav-links {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .nav-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        .nav-links a:hover {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <div class="nav-links">
+            <!-- Always show home link -->
+            <a href="{{ url_for('home') }}">🏠 Home</a>
+            
+            <!-- Show admin links if admin is logged in -->
+            {% if session.get('admin_logged_in') %}
+                | <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+                | <a href="{{ url_for('admin_logout') }}">Logout (Admin)</a>
+            
+            <!-- Show driver links if driver is logged in -->
+            {% elif session.get('driver_id') %}
+                | <a href="{{ url_for('driver_dashboard') }}">Driver Dashboard</a>
+                | <span>Welcome, {{ session.get('driver_username') }}!</span>
+                | <a href="{{ url_for('driver_logout') }}">Logout (Driver)</a>
+            
+            <!-- Show login links if no one is logged in -->
+            {% else %}
+                | <a href="{{ url_for('admin_login') }}">Admin Login</a>
+                | <a href="{{ url_for('driver_login') }}">Driver Login</a>
+            {% endif %}
+        </div>
+        
+        <!-- Flash Messages (for success/error messages) -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Main Content Area -->
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Car Booking System</p>
+        </div>
+    </div>
+</body>
+</html>

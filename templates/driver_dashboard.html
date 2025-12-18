@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Driver Dashboard - Car Booking{% endblock %}
+
+{% block content %}
+    <h1>👨‍✈️ Driver Dashboard</h1>
+    <p class="welcome-message">Welcome, {{ driver_username }}! Here are your assigned journeys.</p>
+    
+    {% if bookings %}
+        <div class="journeys-container">
+            {% for booking in bookings %}
+                <div class="journey-card">
+                    <div class="journey-header">
+                        <h3>Journey #{{ booking.id }} - {{ booking.car_name }}</h3>
+                        <span class="status-badge status-{{ booking.status }}">
+                            {{ booking.status|title }}
+                        </span>
+                    </div>
+                    
+                    <div class="journey-details">
+                        <p><strong>Customer:</strong> {{ booking.user_name }}</p>
+                        <p><strong>Pickup:</strong> {{ booking.pickup_location }}</p>
+                        <p><strong>Destination:</strong> {{ booking.destination }}</p>
+                        <p><strong>Payment Status:</strong> 
+                            <span class="payment-badge payment-{{ booking.payment_status }}">
+                                {{ booking.payment_status|title }}
+                            </span>
+                        </p>
+                    </div>
+                    
+                    <div class="journey-actions">
+                        <!-- Complete Journey Button (only if not completed) -->
+                        {% if booking.status != 'completed' %}
+                            <a href="{{ url_for('complete_journey', booking_id=booking.id) }}" 
+                               class="action-btn complete-btn">
+                                ✅ Mark Journey as Completed
+                            </a>
+                        {% endif %}
+                        
+                        <!-- Complete Payment Button (only if journey completed) -->
+                        {% if booking.status == 'completed' and booking.payment_status != 'completed' %}
+                            <a href="{{ url_for('complete_payment', booking_id=booking.id) }}" 
+                               class="action-btn payment-btn">
+                                💰 Mark Payment as Completed
+                            </a>
+                        {% endif %}
+                        
+                        <!-- Show message if all done -->
+                        {% if booking.status == 'completed' and booking.payment_status == 'completed' %}
+                            <p class="all-done">✅ All tasks completed for this journey!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-journeys">
+            <p>🚫 No journeys assigned to you yet.</p>
+            <p>Wait for the admin to assign bookings to you.</p>
+        </div>
+    {% endif %}
+    
+    <!-- Driver Instructions -->
+    <div class="instructions">
+        <h3>📋 How to Use:</h3>
+        <ol>
+            <li>Wait for admin to assign you a booking</li>
+            <li>Complete the journey with the customer</li>
+            <li>Mark the journey as completed</li>
+            <li>Mark payment as completed after receiving payment</li>
+        </ol>
+    </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Book {{ car.name }} - Car Booking{% endblock %}
+
+{% block content %}
+    <div class="booking-form-container">
+        <h1>📝 Book Your Ride</h1>
+        <div class="car-info">
+            <h3>Car: {{ car.name }}</h3>
+            <p>{{ car.description }}</p>
+        </div>
+        
+        <!-- Booking Form -->
+        <form method="POST" action="{{ url_for('submit_booking') }}">
+            <!-- Hidden field to pass car ID -->
+            <input type="hidden" name="car_id" value="{{ car.id }}">
+            
+            <!-- User Name Field -->
+            <div class="form-group">
+                <label for="user_name">Your Name:</label>
+                <input type="text" id="user_name" name="user_name" required 
+                       placeholder="Enter your full name">
+            </div>
+            
+            <!-- Pickup Location Field -->
+            <div class="form-group">
+                <label for="pickup_location">Pickup Location:</label>
+                <input type="text" id="pickup_location" name="pickup_location" required 
+                       placeholder="Enter pickup address">
+            </div>
+            
+            <!-- Destination Field -->
+            <div class="form-group">
+                <label for="destination">Destination:</label>
+                <input type="text" id="destination" name="destination" required 
+                       placeholder="Enter destination address">
+            </div>
+            
+            <!-- Submit and Cancel Buttons -->
+            <div class="form-buttons">
+                <button type="submit" class="submit-btn">Confirm Booking</button>
+                <a href="{{ url_for('home') }}" class="cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

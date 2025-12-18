@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if user_type == 'admin' %}Admin Login{% else %}Driver Login{% endif %}
+{% endblock %}
+
+{% block content %}
+    <div class="login-container">
+        <h1>
+            {% if user_type == 'admin' %}
+                🔐 Admin Login
+            {% else %}
+                👨‍✈️ Driver Login
+            {% endif %}
+        </h1>
+        
+        <!-- Login Form -->
+        <form method="POST">
+            {% if user_type == 'admin' %}
+                <!-- Admin Login Form -->
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="admin@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="admin123">
+                </div>
+                
+                <p class="login-hint">
+                    Default: admin@example.com / admin123
+                </p>
+                
+            {% else %}
+                <!-- Driver Login Form -->
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Enter driver username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Enter driver password">
+                </div>
+                
+                <p class="login-hint">
+                    Driver accounts are created by admin
+                </p>
+            {% endif %}
+            
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+        
+        <!-- Back to Home Link -->
+        <div class="back-link">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </div>
+    </div>
+{% endblock %}
